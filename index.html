@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* الخطوط والاتجاه الأساسي */
     body {
       font-family: 'Tajawal', 'Cairo', sans-serif;
       background-color: #fffaf5;
@@ -22,7 +21,6 @@
       font-family: 'Cairo', 'Tajawal', sans-serif;
     }
 
-    /* خلفية احتفالية ناعمة مع تدرجات دافئة */
     .celebration-bg {
       background:
         radial-gradient(circle at 12% 18%, rgba(251, 191, 36, 0.22), transparent 36%),
@@ -31,7 +29,6 @@
         linear-gradient(180deg, #fffbf5 0%, #fff4eb 55%, #fdf2f8 100%);
     }
 
-    /* حركة طفو لطيفة للعناصر الاحتفالية */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-10px) rotate(4deg); }
@@ -42,11 +39,6 @@
       25% { transform: translateX(-50%) scale(1.06, 0.94) rotate(3deg); opacity: 1; }
       50% { transform: translateX(-50%) scale(0.95, 1.08) rotate(-3deg); opacity: 0.9; }
       75% { transform: translateX(-50%) scale(1.04, 1.02) rotate(2deg); opacity: 0.98; }
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35); }
-      50% { box-shadow: 0 0 28px 8px rgba(244, 63, 94, 0.18); }
     }
 
     @keyframes popIn {
@@ -62,7 +54,6 @@
       animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* تصميم لهب الشمعة */
     .candle-flame {
       position: absolute;
       top: -22px;
@@ -82,7 +73,6 @@
       animation: none;
     }
 
-    /* دخان خفيف بعد إطفاء الشمعة */
     .candle-smoke {
       position: absolute;
       top: -28px;
@@ -102,7 +92,6 @@
       transform: translateX(-50%) translateY(-18px) scale(1.6);
     }
 
-    /* طبقة قصاصات الزينة (Confetti) */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -112,7 +101,6 @@
       z-index: 40;
     }
 
-    /* شريط تمرير لطيف */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -128,10 +116,9 @@
 </head>
 <body class="celebration-bg min-h-screen selection:bg-rose-200 selection:text-rose-950">
 
-  <!-- لوحة القصاصات الاحتفالية -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- شاشة الترحيب الافتتاحية (افتحي هديتكِ) -->
+  <!-- شاشة الترحيب الافتتاحية -->
   <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-rose-100/95 via-amber-50/95 to-pink-100/95 backdrop-blur-md transition-opacity duration-500">
     <div class="relative max-w-md w-full rounded-[2.25rem] bg-white/95 border-2 border-amber-200/80 shadow-2xl shadow-rose-950/15 p-8 sm:p-10 text-center space-y-6 animate-pop-in">
       <div class="mx-auto w-20 h-20 rounded-3xl bg-gradient-to-br from-rose-500 via-pink-500 to-amber-400 flex items-center justify-center text-4xl shadow-lg shadow-rose-500/25 animate-float-slow">
@@ -149,19 +136,19 @@
           صنعتُ لكِ هذه المساحة الصغيرة لتبقى ذكرى دافئة في يوم ميلادكِ الجميل ✨
         </p>
       </div>
-      <button id="open-gift-btn" type="button" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-rose-600 via-pink-600 to-amber-500 hover:brightness-105 active:scale-95 text-white text-base sm:text-lg font-extrabold shadow-xl shadow-rose-500/25 transition cursor-pointer">
+      <button id="open-gift-btn" type="button" onclick="openGiftScreen()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-rose-600 via-pink-600 to-amber-500 hover:brightness-105 active:scale-95 text-white text-base sm:text-lg font-extrabold shadow-xl shadow-rose-500/25 transition cursor-pointer">
         افتحي هديتكِ 🎀
       </button>
     </div>
   </div>
 
-  <!-- شريط تنبيه عائم بديل لـ alert -->
+  <!-- شريط تنبيه عائم -->
   <div id="toast-banner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] px-5 py-3 rounded-2xl bg-stone-900 text-white text-sm sm:text-base font-medium shadow-xl border border-white/15 items-center gap-2.5">
     <span id="toast-icon" aria-hidden="true">🎉</span>
     <span id="toast-text">تم التحديث بنجاح</span>
   </div>
 
-  <!-- الشريط العلوي والتحكم السريع -->
+  <!-- الشريط العلوي -->
   <header class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3">
     <div class="flex flex-wrap items-center justify-between gap-3 bg-white/80 backdrop-blur-md border border-amber-200/70 rounded-3xl px-4 sm:px-6 py-3.5 shadow-sm">
       <div class="flex items-center gap-3">
@@ -170,24 +157,21 @@
         </span>
         <div>
           <p class="text-xs sm:text-sm font-bold text-rose-600">هدية رقمية تفاعلية</p>
-          <p class="text-xs text-stone-500">قابلة للتخصيص والمشاركة فوراً</p>
+          <p class="text-xs text-stone-500">مصنوعة بحب خصيصاً للارا💞</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <!-- زر الموسيقى الهادئة / الصوت الاحتفالي -->
         <button id="toggle-music-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-900 border border-amber-200 text-xs sm:text-sm font-bold transition cursor-pointer">
           <span id="music-icon">🎵</span>
           <span id="music-label">موسيقى هادئة: متوقفة</span>
         </button>
 
-        <!-- زر نثر القصاصات الاحتفالية -->
         <button id="burst-confetti-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition cursor-pointer">
           <span>🎊</span>
           <span>احتفال إضافي</span>
         </button>
 
-        <!-- زر نسخ رابط / ملخص الهدية -->
         <button id="share-gift-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-l from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-rose-500/20 transition cursor-pointer">
           <span>🔗</span>
           <span>نسخ نص المشاركة</span>
@@ -198,9 +182,8 @@
 
   <main class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pb-16 space-y-10">
 
-    <!-- القسم الأول: الترحيب الاحتفالي والرسالة الشخصية القابلة للتعديل -->
+    <!-- القسم الأول: الترحيب والرسالة الشخصية -->
     <section class="relative overflow-hidden rounded-[2rem] bg-white/85 backdrop-blur-md border border-rose-100 shadow-xl shadow-rose-950/5 p-6 sm:p-10 mt-3">
-      <!-- عناصر زخرفية عائمة -->
       <div class="hidden sm:flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100/90 text-3xl absolute top-6 left-7 animate-float-slow select-none" aria-hidden="true">🎈</div>
       <div class="hidden sm:flex items-center justify-center w-14 h-14 rounded-2xl bg-pink-100/90 text-3xl absolute bottom-6 left-10 animate-float-slow select-none" style="animation-delay: 1.4s;" aria-hidden="true">✨</div>
 
@@ -218,7 +201,6 @@
           </span>
         </h1>
 
-        <!-- بطاقة رسالة التهنئة الفاخرة بتصميم الظرف/الرسالة -->
         <div class="relative max-w-2xl mx-auto rounded-[1.75rem] bg-gradient-to-b from-amber-50/90 via-white to-rose-50/80 border-2 border-amber-200/80 shadow-lg shadow-amber-900/5 p-6 sm:p-8 text-right space-y-5">
           <div class="flex items-center justify-between border-b border-amber-200/60 pb-3">
             <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-amber-800">
@@ -253,13 +235,11 @@
         </div>
       </div>
 
-      <!-- زر صغير ومخفي نسبياً في الزاوية لتعديل النصوص عند الحاجة -->
       <button id="toggle-editor-btn" type="button" title="تعديل نصوص الهدية" class="mt-4 sm:mt-0 sm:absolute sm:bottom-4 sm:left-5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100/80 hover:bg-stone-200/80 text-stone-500 hover:text-stone-700 text-xs font-semibold transition cursor-pointer">
         <span>✏️</span>
         <span>تعديل</span>
       </button>
 
-      <!-- لوحة تخصيص الاسم والرسالة -->
       <div id="customizer-panel" class="hidden mt-8 pt-7 border-t border-stone-200/80 max-w-3xl mx-auto animate-pop-in">
         <div class="bg-stone-50/90 rounded-3xl p-5 sm:p-6 border border-stone-200 space-y-4">
           <div class="flex items-center justify-between">
@@ -277,28 +257,14 @@
               <label for="recipient-name-input" class="block text-sm font-bold text-stone-700 mb-1.5">
                 اسم المحتفى به
               </label>
-              <input
-                id="recipient-name-input"
-                type="text"
-                maxlength="40"
-                value="لارا💞"
-                placeholder="اكتب الاسم هنا..."
-                class="w-full px-4 py-3 rounded-2xl bg-white border border-stone-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-stone-800 font-semibold transition"
-              />
+              <input id="recipient-name-input" type="text" maxlength="40" value="لارا💞" class="w-full px-4 py-3 rounded-2xl bg-white border border-stone-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-stone-800 font-semibold transition" />
             </div>
 
             <div>
               <label for="sender-signature-input" class="block text-sm font-bold text-stone-700 mb-1.5">
                 توقيع المرسل (اختياري)
               </label>
-              <input
-                id="sender-signature-input"
-                type="text"
-                maxlength="70"
-                value="مع خالص الحب والتمنيات، من أختك الكبيرة تالا🪽."
-                placeholder="مثال: من أختك الكبيرة..."
-                class="w-full px-4 py-3 rounded-2xl bg-white border border-stone-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-stone-800 transition"
-              />
+              <input id="sender-signature-input" type="text" maxlength="70" value="مع خالص الحب والتمنيات، من أختك الكبيرة تالا🪽." class="w-full px-4 py-3 rounded-2xl bg-white border border-stone-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-stone-800 transition" />
             </div>
           </div>
 
@@ -306,12 +272,7 @@
             <label for="birthday-message-input" class="block text-sm font-bold text-stone-700 mb-1.5">
               رسالة عيد الميلاد الشخصية
             </label>
-            <textarea
-              id="birthday-message-input"
-              rows="4"
-              maxlength="520"
-              class="w-full px-4 py-3 rounded-2xl bg-white border border-stone-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-stone-800 leading-relaxed transition"
-            >كل عام وأنتِ بألف خير يا أحلى أخت بالعالم❣️! كبرتي سنة وراح تكبر ذكرياتنا مع بعض. يمكن ما كان لنا فرصة نتصور كثير بس الذكريات مش بس مجرد صور، في ذكريات بالقلب مستحيل تنمحى❣️. إن شاء الله تكون سنة صحة وسعادة يا روحي وتكون سنة نبني فيها ذكريات نحكي عنها 100 سنة قدام!</textarea>
+            <textarea id="birthday-message-input" rows="4" maxlength="520" class="w-full px-4 py-3 rounded-2xl bg-white border border-stone-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-stone-800 leading-relaxed transition">كل عام وأنتِ بألف خير يا أحلى أخت بالعالم❣️! كبرتي سنة وراح تكبر ذكرياتنا مع بعض. يمكن ما كان لنا فرصة نتصور كثير بس الذكريات مش بس مجرد صور، في ذكريات بالقلب مستحيل تنمحى❣️. إن شاء الله تكون سنة صحة وسعادة يا روحي وتكون سنة نبني فيها ذكريات نحكي عنها 100 سنة قدام!</textarea>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -326,11 +287,9 @@
       </div>
     </section>
 
-    <!-- القسم الثاني: مفاجأة الكعكة وإطفاء الشموع وكشف الأمنية -->
+    <!-- القسم الثاني: الكعكة والشموع -->
     <section id="cake-surprise-section" class="rounded-[2rem] bg-white/85 backdrop-blur-md border border-amber-200/80 shadow-xl shadow-amber-950/5 p-6 sm:p-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-        <!-- الجانب الأيمن: وصف المفاجأة وأزرار التفاعل -->
         <div class="lg:col-span-6 space-y-5 text-center lg:text-right">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold">
             <span>🎁</span>
@@ -338,34 +297,25 @@
           </div>
 
           <h2 class="text-2xl sm:text-4xl font-extrabold text-stone-900">
-            تمنَّ أمنية، ثم أطفئ الشموع! 🕯️
+            تمنّي أمنية، ثم أطفئي الشموع! 🕯️
           </h2>
 
           <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
-            اكتب أمنيتك السرية أو اختر أمنية جاهزة، ثم اضغط على زر <span class="font-bold text-rose-600">«إطفاء الشموع»</span> (أو انقر على الكعكة مباشرة) لتشاهد اللحظة الاحتفالية وتكشف عن رسالتك الخاصة.
+            اكتبي أمنيتكِ السرية أو اختاري أمنية جاهزة، ثم اضغطي على زر <span class="font-bold text-rose-600">«إطفاء الشموع»</span> (أو انقري على الكعكة مباشرة) لتشاهدي اللحظة الاحتفالية وتكشفي عن أمنيتكِ.
           </p>
 
-          <!-- حقل الأمنية -->
           <div class="space-y-2.5">
             <label for="wish-input" class="block text-sm font-bold text-stone-700">
               أمنية هذا العام:
             </label>
             <div class="flex flex-col sm:flex-row gap-2.5">
-              <input
-                id="wish-input"
-                type="text"
-                maxlength="120"
-                value="سنة مليئة بالنجاحات والرحلات السعيدة وتحقيق الأحلام"
-                placeholder="اكتب أمنيتك هنا..."
-                class="flex-1 px-4 py-3 rounded-2xl bg-amber-50/70 border border-amber-200 focus:border-rose-500 focus:bg-white focus:ring-2 focus:ring-rose-200 outline-none text-stone-800 transition"
-              />
+              <input id="wish-input" type="text" maxlength="120" value="سنة صحة وسعادة وراحة بال، ونبني فيها ذكريات نحكي عنها 100 سنة قدام يا لارا💞" placeholder="اكتبي أمنيتكِ هنا..." class="flex-1 px-4 py-3 rounded-2xl bg-amber-50/70 border border-amber-200 focus:border-rose-500 focus:bg-white focus:ring-2 focus:ring-rose-200 outline-none text-stone-800 transition" />
               <button id="random-wish-btn" type="button" class="px-4 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-950 text-sm font-bold border border-amber-300/70 transition cursor-pointer shrink-0">
                 🎲 أمنية مقترحة
               </button>
             </div>
           </div>
 
-          <!-- أزرار التحكم بالشموع -->
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
             <button id="blow-candles-btn" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-l from-rose-600 via-pink-600 to-amber-500 hover:brightness-105 active:scale-95 text-white text-sm sm:text-base font-extrabold shadow-lg shadow-rose-500/25 transition cursor-pointer">
               <span>🌬️</span>
@@ -378,38 +328,29 @@
             </button>
           </div>
 
-          <!-- بطاقة كشف الأمنية بعد الإطفاء -->
           <div id="wish-reveal-box" class="hidden rounded-3xl bg-gradient-to-br from-rose-50 via-amber-50 to-purple-50 border-2 border-rose-200 p-5 text-right animate-pop-in">
             <div class="flex items-center gap-2 text-rose-700 font-extrabold text-sm mb-1.5">
               <span>🌟</span>
-              <span>أمنيتك أصبحت في سماء الاحتفال!</span>
+              <span>أمنيتكِ أصبحت في سماء الاحتفال!</span>
             </div>
             <p id="revealed-wish-text" class="text-stone-800 font-bold text-base sm:text-lg leading-relaxed"></p>
             <p id="revealed-gift-note" class="text-xs sm:text-sm text-stone-600 mt-2"></p>
           </div>
         </div>
 
-        <!-- الجانب الأيسر: كعكة عيد الميلاد التفاعلية -->
         <div class="lg:col-span-6 flex flex-col items-center justify-center">
-          <div id="interactive-cake" role="button" tabindex="0" aria-label="كعكة عيد الميلاد التفاعلية، اضغط لإطفاء الشموع" class="group relative flex flex-col items-center justify-end pt-14 pb-4 px-6 rounded-3xl cursor-pointer select-none focus:outline-none focus:ring-4 focus:ring-rose-200">
-
-            <!-- صف الشموع الثلاث -->
+          <div id="interactive-cake" role="button" tabindex="0" aria-label="كعكة عيد الميلاد التفاعلية" class="group relative flex flex-col items-center justify-end pt-14 pb-4 px-6 rounded-3xl cursor-pointer select-none focus:outline-none focus:ring-4 focus:ring-rose-200">
             <div class="flex items-end justify-center gap-7 sm:gap-9 z-20 -mb-1">
-              <!-- شمعة 1 -->
               <div class="relative flex flex-col items-center">
                 <span class="candle-flame" data-flame></span>
                 <span class="candle-smoke" data-smoke></span>
                 <div class="w-3.5 sm:w-4 h-12 sm:h-14 rounded-t-lg bg-gradient-to-b from-rose-300 via-rose-400 to-rose-500 shadow-sm border border-rose-200"></div>
               </div>
-
-              <!-- شمعة 2 (الأوسط أطول قليلاً) -->
               <div class="relative flex flex-col items-center">
                 <span class="candle-flame" data-flame></span>
                 <span class="candle-smoke" data-smoke></span>
                 <div class="w-4 sm:w-4.5 h-15 sm:h-16 rounded-t-lg bg-gradient-to-b from-amber-200 via-amber-400 to-amber-500 shadow-sm border border-amber-100"></div>
               </div>
-
-              <!-- شمعة 3 -->
               <div class="relative flex flex-col items-center">
                 <span class="candle-flame" data-flame></span>
                 <span class="candle-smoke" data-smoke></span>
@@ -417,9 +358,7 @@
               </div>
             </div>
 
-            <!-- الطبقة العلوية للكعكة -->
             <div class="relative z-10 w-56 sm:w-64 h-16 sm:h-18 rounded-t-3xl bg-gradient-to-b from-pink-200 to-pink-300 border-t-4 border-white/80 shadow-inner flex items-center justify-center">
-              <!-- حبات تزيين ملونة -->
               <span class="w-2.5 h-1.5 rounded-full bg-rose-500 rotate-12 mx-1.5"></span>
               <span class="w-2.5 h-1.5 rounded-full bg-amber-500 -rotate-12 mx-1.5"></span>
               <span class="w-2.5 h-1.5 rounded-full bg-sky-500 rotate-45 mx-1.5"></span>
@@ -427,26 +366,23 @@
               <span class="w-2.5 h-1.5 rounded-full bg-purple-500 rotate-12 mx-1.5"></span>
             </div>
 
-            <!-- الطبقة السفلية للكعكة -->
             <div class="relative z-10 w-64 sm:w-72 h-20 sm:h-22 rounded-b-3xl rounded-t-xl bg-gradient-to-b from-amber-700 via-amber-800 to-stone-900 shadow-xl flex items-center justify-center px-4">
               <div class="w-full py-2 rounded-2xl bg-amber-100/95 text-rose-700 font-extrabold text-sm sm:text-base text-center shadow-sm">
                 🎉 عيد ميلاد سعيد 🎉
               </div>
             </div>
 
-            <!-- طبق التقديم -->
             <div class="w-72 sm:w-80 h-4 rounded-full bg-gradient-to-r from-stone-200 via-white to-stone-200 shadow-md mt-1 border border-stone-200/80"></div>
 
             <p id="cake-status-hint" class="mt-4 text-xs sm:text-sm font-bold text-stone-500 group-hover:text-rose-600 transition">
-              الشموع مشتعلة الآن — اضغط لإطفاؤها
+              الشموع مشتعلة الآن — اضغطي لإطفائها
             </p>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- القسم الثالث: ألبوم الذكريات والبطاقات التفاعلية -->
+    <!-- القسم الثالث: ألبوم الذكريات -->
     <section id="heart-memories-section" class="rounded-[2rem] bg-white/85 backdrop-blur-md border border-purple-100 shadow-xl shadow-purple-950/5 p-6 sm:p-10 space-y-7">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div class="space-y-1.5">
@@ -468,7 +404,6 @@
         </button>
       </div>
 
-      <!-- نموذج إضافة بطاقة ذكرى جديدة -->
       <div id="add-memory-form-wrapper" class="hidden rounded-3xl bg-purple-50/75 border border-purple-200 p-5 sm:p-6 animate-pop-in">
         <form id="add-memory-form" class="space-y-4">
           <div class="flex items-center justify-between">
@@ -502,7 +437,7 @@
 
           <div>
             <label for="memory-note-input" class="block text-sm font-bold text-stone-700 mb-1">قصة أو ملاحظة الذكرى *</label>
-            <textarea id="memory-note-input" required rows="2" maxlength="320" placeholder="اكتب ما يميز هذه اللحظة..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 focus:border-purple-500 outline-none text-sm"></textarea>
+            <textarea id="memory-note-input" required rows="2" maxlength="320" placeholder="اكتبي ما يميز هذه اللحظة..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 focus:border-purple-500 outline-none text-sm"></textarea>
           </div>
 
           <div class="flex justify-end gap-2.5">
@@ -513,10 +448,7 @@
         </form>
       </div>
 
-      <!-- شبكة بطاقات الذكريات -->
-      <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- يتم تعبئة البطاقات برمجياً -->
-      </div>
+      <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
   </main>
@@ -528,9 +460,7 @@
         ✕
       </button>
 
-      <div id="modal-memory-visual" class="w-full h-48 rounded-2xl bg-gradient-to-br from-rose-100 via-amber-100 to-purple-100 flex items-center justify-center overflow-hidden border border-stone-200/70">
-        <!-- صورة أو رمز الذكرى -->
-      </div>
+      <div id="modal-memory-visual" class="w-full h-48 rounded-2xl bg-gradient-to-br from-rose-100 via-amber-100 to-purple-100 flex items-center justify-center overflow-hidden border border-stone-200/70"></div>
 
       <div class="space-y-2">
         <span id="modal-memory-date" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold"></span>
@@ -549,15 +479,11 @@
     </div>
   </div>
 
-  <!-- تذييل الصفحة -->
   <footer class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-center text-xs sm:text-sm text-stone-500">
     صُمّم بمحبة ليكون هدية إلكترونية دافئة ومبهجة في يوم الميلاد ✨
   </footer>
 
   <script>
-    /**
-     * حالة التطبيق والبيانات الافتراضية المثبتة لـ لارا💞 وتالا🪽
-     */
     const DEFAULT_GIFT_DATA = {
       recipientName: 'لارا💞',
       senderSignature: 'مع خالص الحب والتمنيات، من أختك الكبيرة تالا🪽.',
@@ -606,24 +532,17 @@
       selectedMemoryId: null
     };
 
-    /**
-     * نظام الصوت عبر Web Audio API (موسيقى هادئة ومؤثر احتفالي بدون ملفات خارجية)
-     */
     const AudioEngine = (() => {
       let ctx = null;
       let musicInterval = null;
       let isMusicPlaying = false;
       let noteStep = 0;
-
-      // نغمات خماسية هادئة ولطيفة (C major pentatonic)
       const gentleNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
 
       function ensureContext() {
         if (!ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) {
-            ctx = new AudioCtx();
-          }
+          if (AudioCtx) ctx = new AudioCtx();
         }
         if (ctx && ctx.state === 'suspended') {
           ctx.resume().catch(() => {});
@@ -634,32 +553,24 @@
       function playSoftNote(freq, duration = 0.7, volume = 0.04, type = 'sine') {
         const audioCtx = ensureContext();
         if (!audioCtx) return;
-
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-
         osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
-
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.exponentialRampToValueAtTime(volume, now + 0.06);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-
         osc.start(now);
         osc.stop(now + duration + 0.05);
       }
 
-      // لحن احتفالي قصير عند إطفاء الشموع أو الاحتفال
       function playCelebrationChime() {
         const chord = [523.25, 659.25, 783.99, 1046.50];
         chord.forEach((freq, idx) => {
-          setTimeout(() => {
-            playSoftNote(freq, 0.55, 0.06, 'triangle');
-          }, idx * 110);
+          setTimeout(() => playSoftNote(freq, 0.55, 0.06, 'triangle'), idx * 110);
         });
       }
 
@@ -669,7 +580,6 @@
           showToast('المتصفح لا يدعم تشغيل الصوت حالياً', '⚠️');
           return false;
         }
-
         if (isMusicPlaying) {
           clearInterval(musicInterval);
           musicInterval = null;
@@ -679,34 +589,24 @@
           isMusicPlaying = true;
           playSoftNote(gentleNotes[0], 0.9, 0.035, 'sine');
           noteStep = 1;
-
           musicInterval = setInterval(() => {
             if (!isMusicPlaying) return;
             const freq = gentleNotes[noteStep % gentleNotes.length];
             playSoftNote(freq, 0.95, 0.035, 'sine');
             noteStep++;
           }, 1150);
-
           return true;
         }
       }
 
-      return {
-        toggleGentleMusic,
-        playCelebrationChime,
-        isPlaying: () => isMusicPlaying
-      };
+      return { toggleGentleMusic, playCelebrationChime, isPlaying: () => isMusicPlaying };
     })();
 
-    /**
-     * نظام القصاصات الاحتفالية على Canvas مع دعم تغيير الحجم
-     */
     const ConfettiSystem = (() => {
       const canvas = document.getElementById('confetti-canvas');
       const ctx = canvas.getContext('2d');
       let particles = [];
       let animationFrameId = null;
-
       const colors = ['#f43f5e', '#fbbf24', '#ec4899', '#a855f7', '#38bdf8', '#34d399'];
 
       function resizeCanvas() {
@@ -717,7 +617,6 @@
       function spawnBurst(count = 75, originYRatio = 0.25) {
         resizeCanvas();
         const originY = canvas.height * originYRatio;
-
         for (let i = 0; i < count; i++) {
           particles.push({
             x: Math.random() * canvas.width,
@@ -733,27 +632,19 @@
             alpha: 1
           });
         }
-
-        if (!animationFrameId) {
-          loop();
-        }
+        if (!animationFrameId) loop();
       }
 
       function loop() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-
         particles.forEach((p) => {
           p.vy += p.gravity;
           p.x += p.vx;
           p.y += p.vy;
           p.rotation += p.vRot;
-          if (p.y > canvas.height * 0.75) {
-            p.alpha -= 0.025;
-          }
+          if (p.y > canvas.height * 0.75) p.alpha -= 0.025;
         });
-
         particles = particles.filter((p) => p.alpha > 0.02 && p.y < canvas.height + 40);
-
         particles.forEach((p) => {
           ctx.save();
           ctx.globalAlpha = Math.max(0, p.alpha);
@@ -763,7 +654,6 @@
           ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
           ctx.restore();
         });
-
         if (particles.length > 0) {
           animationFrameId = requestAnimationFrame(loop);
         } else {
@@ -774,25 +664,18 @@
 
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
-
       return { spawnBurst };
     })();
 
-    /**
-     * عرض رسالة تنبيه مؤقتة أنيقة
-     */
     let toastTimeout = null;
     function showToast(message, icon = '🎉') {
       const banner = document.getElementById('toast-banner');
       const iconEl = document.getElementById('toast-icon');
       const textEl = document.getElementById('toast-text');
-
       iconEl.textContent = icon;
       textEl.textContent = message;
-
       banner.classList.remove('hidden');
       banner.classList.add('flex', 'animate-pop-in');
-
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         banner.classList.add('hidden');
@@ -800,9 +683,17 @@
       }, 2800);
     }
 
-    /**
-     * تحديث نصوص الترحيب والرسالة والتوقيع
-     */
+    function openGiftScreen() {
+      const welcomeOverlay = document.getElementById('welcome-overlay');
+      if (welcomeOverlay) {
+        welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => welcomeOverlay.classList.add('hidden'), 500);
+      }
+      ConfettiSystem.spawnBurst(100, 0.3);
+      AudioEngine.playCelebrationChime();
+      showToast('كل عام وأنتِ بألف خير يا لارا💞!', '🎂');
+    }
+
     function renderGreetingSection() {
       const cleanName = state.recipientName.trim() || 'لارا💞';
       const cleanMessage = state.birthdayMessage.trim() || DEFAULT_GIFT_DATA.birthdayMessage;
@@ -823,9 +714,6 @@
       sigEl.classList.toggle('hidden', !cleanSignature);
     }
 
-    /**
-     * تحديث حالة الشموع والكعكة والأمنية
-     */
     function renderCakeSection(revealWish = false) {
       const flames = document.querySelectorAll('[data-flame]');
       const smokes = document.querySelectorAll('[data-smoke]');
@@ -834,12 +722,10 @@
       const wishTextEl = document.getElementById('revealed-wish-text');
       const giftNoteEl = document.getElementById('revealed-gift-note');
 
-      flames.forEach((flame) => {
-        flame.classList.toggle('blown-out', !state.candlesLit);
-      });
+      flames.forEach((flame) => flame.classList.toggle('blown-out', !state.candlesLit));
 
       if (!state.candlesLit) {
-        hintEl.textContent = 'تم إطفاء الشموع بنجاح! يمكنك إعادة إشعالها متى شئت';
+        hintEl.textContent = 'تم إطفاء الشموع بنجاح! يمكنكِ إعادة إشعالها متى شئتِ';
         smokes.forEach((smoke) => {
           smoke.classList.remove('active');
           void smoke.offsetWidth;
@@ -847,7 +733,7 @@
           setTimeout(() => smoke.classList.remove('active'), 900);
         });
       } else {
-        hintEl.textContent = 'الشموع مشتعلة الآن — اضغط لإطفاؤها';
+        hintEl.textContent = 'الشموع مشتعلة الآن — اضغطي لإطفائها';
       }
 
       if (revealWish && !state.candlesLit) {
@@ -855,7 +741,7 @@
         state.currentWish = wishVal;
         wishTextEl.textContent = `«${wishVal}»`;
         const namePart = state.recipientName.trim() ? `يا ${state.recipientName.trim()}` : '';
-        giftNoteEl.textContent = `أجمل التمنيات لك ${namePart} بيوم ميلاد سعيد ومليء بالفرح.`;
+        giftNoteEl.textContent = `أجمل التمنيات لكِ ${namePart} بيوم ميلاد سعيد ومليء بالفرح.`;
         wishBox.classList.remove('hidden');
       } else if (state.candlesLit) {
         wishBox.classList.add('hidden');
@@ -876,9 +762,6 @@
       showToast('تمت إعادة إشعال الشموع من جديد', '🔥');
     }
 
-    /**
-     * رسم شبكة بطاقات الذكريات التفاعلية
-     */
     function renderMemoriesGrid() {
       const grid = document.getElementById('memories-grid');
       grid.innerHTML = '';
@@ -886,7 +769,7 @@
       if (!state.memories.length) {
         grid.innerHTML = `
           <div class="col-span-full text-center py-10 px-4 rounded-3xl bg-stone-50 border border-dashed border-stone-300">
-            <p class="text-stone-600 font-bold">لا توجد بطاقات ذكريات حالياً. اضغط على «إضافة بطاقة ذكرى» لبدء الألبوم!</p>
+            <p class="text-stone-600 font-bold">لا توجد بطاقات ذكريات حالياً. اضغطي على «إضافة بطاقة ذكرى» لبدء الألبوم!</p>
           </div>
         `;
         return;
@@ -921,7 +804,7 @@
               </p>
             </div>
             <div class="text-xs font-extrabold text-rose-600 pt-1">
-              اضغط لقراءة الذكرى ←
+              اضغطي لقراءة الذكرى ←
             </div>
           </div>
         `;
@@ -939,9 +822,6 @@
       });
     }
 
-    /**
-     * نافذة عرض وحذف بطاقة الذكرى
-     */
     function openMemoryModal(memoryId) {
       const memory = state.memories.find((m) => m.id === memoryId);
       if (!memory) return;
@@ -979,9 +859,6 @@
       showToast('تم حذف البطاقة من الألبوم', '🗑️');
     }
 
-    /**
-     * تعقيم النصوص عند إدراجها في قوالب HTML
-     */
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -991,14 +868,11 @@
         .replace(/'/g, '&#39;');
     }
 
-    /**
-     * نسخ نص التهنئة والهدية للحافظة بأمان داخل الإطارات المضمنة
-     */
     function copyGiftSummary() {
-      const name = state.recipientName.trim() || 'صديقنا الغالي';
+      const name = state.recipientName.trim() || 'لارا💞';
       const msg = state.birthdayMessage.trim();
       const sig = state.senderSignature.trim();
-      const summary = `🎉 كل عام وأنت بخير يا ${name}! 🎂\n\n${msg}${sig ? `\n\n${sig}` : ''}`;
+      const summary = `🎉 كل عام وأنتِ بخير يا ${name}! 🎂\n\n${msg}${sig ? `\n\n${sig}` : ''}`;
 
       const tempTextarea = document.createElement('textarea');
       tempTextarea.value = summary;
@@ -1010,32 +884,23 @@
 
       try {
         document.execCommand('copy');
-      // ربط شاشة الترحيب الافتتاحية (افتحي هديتكِ)
-      const welcomeOverlay = document.getElementById('welcome-overlay');
-      const openGiftBtn = document.getElementById('open-gift-btn');
-      if (welcomeOverlay && openGiftBtn) {
-        openGiftBtn.addEventListener('click', () => {
-          welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
-          setTimeout(() => welcomeOverlay.classList.add('hidden'), 500);
-          ConfettiSystem.spawnBurst(100, 0.3);
-          AudioEngine.playCelebrationChime();
-          showToast('كل عام وأنتِ بألف خير يا لارا💞!', '🎂');
-        });
+        showToast('تم نسخ رسالة التهنئة بنجاح!', '📋');
+      } catch (err) {
+        showToast('تعذّر النسخ تلقائياً', '⚠️');
+      } finally {
+        document.body.removeChild(tempTextarea);
       }
+    }
 
-      // فتح وإغلاق لوحة تخصيص الاسم والرسالة
+    function bindEvents() {
       const toggleEditorBtn = document.getElementById('toggle-editor-btn');
       const customizerPanel = document.getElementById('customizer-panel');
-      toggleEditorBtn.addEventListener('click', () => {
-        customizerPanel.classList.toggle('hidden');
-      });
+      toggleEditorBtn.addEventListener('click', () => customizerPanel.classList.toggle('hidden'));
 
-      // حفظ التخصيص
       document.getElementById('save-customization-btn').addEventListener('click', () => {
         state.recipientName = document.getElementById('recipient-name-input').value;
         state.birthdayMessage = document.getElementById('birthday-message-input').value;
         state.senderSignature = document.getElementById('sender-signature-input').value;
-
         renderGreetingSection();
         renderCakeSection(!state.candlesLit);
         customizerPanel.classList.add('hidden');
@@ -1044,29 +909,22 @@
         showToast('تم حفظ التخصيص وتحديث الهدية!', '💖');
       });
 
-      // استعادة النص الافتراضي
       document.getElementById('reset-default-btn').addEventListener('click', () => {
         state.recipientName = DEFAULT_GIFT_DATA.recipientName;
         state.birthdayMessage = DEFAULT_GIFT_DATA.birthdayMessage;
         state.senderSignature = DEFAULT_GIFT_DATA.senderSignature;
-
         document.getElementById('recipient-name-input').value = state.recipientName;
         document.getElementById('birthday-message-input').value = state.birthdayMessage;
         document.getElementById('sender-signature-input').value = state.senderSignature;
-
         renderGreetingSection();
         showToast('تمت استعادة النص الافتراضي', '↩️');
       });
 
-      // أزرار الكعكة والشموع والأمنيات
       document.getElementById('blow-candles-btn').addEventListener('click', blowOutCandles);
       document.getElementById('relight-candles-btn').addEventListener('click', relightCandles);
       document.getElementById('interactive-cake').addEventListener('click', () => {
-        if (state.candlesLit) {
-          blowOutCandles();
-        } else {
-          relightCandles();
-        }
+        if (state.candlesLit) blowOutCandles();
+        else relightCandles();
       });
 
       document.getElementById('random-wish-btn').addEventListener('click', () => {
@@ -1078,14 +936,9 @@
         showToast('تم اختيار أمنية مقترحة', '🎲');
       });
 
-      // إضافة بطاقة ذكرى جديدة
       const addFormWrapper = document.getElementById('add-memory-form-wrapper');
-      document.getElementById('open-add-memory-btn').addEventListener('click', () => {
-        addFormWrapper.classList.toggle('hidden');
-      });
-      document.getElementById('close-add-memory-btn').addEventListener('click', () => {
-        addFormWrapper.classList.add('hidden');
-      });
+      document.getElementById('open-add-memory-btn').addEventListener('click', () => addFormWrapper.classList.toggle('hidden'));
+      document.getElementById('close-add-memory-btn').addEventListener('click', () => addFormWrapper.classList.add('hidden'));
 
       document.getElementById('add-memory-form').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1094,7 +947,6 @@
         const emoji = document.getElementById('memory-emoji-input').value.trim() || '💝';
         const imageUrl = document.getElementById('memory-image-url-input').value.trim();
         const note = document.getElementById('memory-note-input').value.trim();
-
         if (!title || !note) return;
 
         state.memories.unshift({
@@ -1113,17 +965,13 @@
         showToast('تمت إضافة بطاقة الذكرى بنجاح!', '🖼️');
       });
 
-      // نافذة تفاصيل الذكرى
       document.getElementById('close-memory-modal-btn').addEventListener('click', closeMemoryModal);
       document.getElementById('done-memory-modal-btn').addEventListener('click', closeMemoryModal);
       document.getElementById('delete-memory-btn').addEventListener('click', deleteSelectedMemory);
       document.getElementById('memory-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'memory-modal') {
-          closeMemoryModal();
-        }
+        if (e.target.id === 'memory-modal') closeMemoryModal();
       });
 
-      // الموسيقى والقصاصات والمشاركة
       document.getElementById('toggle-music-btn').addEventListener('click', () => {
         const playing = AudioEngine.toggleGentleMusic();
         const label = document.getElementById('music-label');
@@ -1147,13 +995,11 @@
       document.getElementById('share-gift-btn').addEventListener('click', copyGiftSummary);
     }
 
-    // تهيئة الصفحة عند التحميل
     window.addEventListener('DOMContentLoaded', () => {
       renderGreetingSection();
       renderCakeSection(false);
       renderMemoriesGrid();
       bindEvents();
-      // دفعة احتفالية خفيفة عند الفتح
       setTimeout(() => ConfettiSystem.spawnBurst(45, 0.15), 250);
     });
   </script>
